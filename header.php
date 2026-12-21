@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
 </head>
-<body <?php body_class(); ?>>
+<?php $isChannel = !empty($args['channel']); ?>
+<body <?php body_class($isChannel ? 'channelPage' : ''); ?>>
 <?php wp_body_open(); ?>
 <svg class="d-none" aria-hidden="true">
     <symbol id="lotus" viewBox="0 0 120 80">
@@ -20,6 +21,9 @@
         </g>
     </symbol>
 </svg>
+<?php if ($isChannel) : ?>
+<header class="channelHeader"><?php get_template_part('template-parts/logo'); ?></header>
+<?php else : ?>
 <header class="siteHeader sticky-top">
     <div class="navbar navbar-expand-xl py-2">
         <div class="container-xxl flex-nowrap">
@@ -41,4 +45,5 @@
         </div>
     </div>
 </header>
+<?php endif; ?>
 <main>

@@ -3,7 +3,7 @@ Theme Name: MediumOnlineChat
 Theme URI: https://www.mediumonlinechat.nl
 Author: New Media Crew
 Description: WordPress theme for MediumOnlineChat.nl. Pairs with the Chattabai plugin.
-Version: 1.3.0
+Version: 1.4.0
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 8.0
@@ -942,6 +942,587 @@ Update URI: https://github.com/newmediacrew/chattabai-mediumonlinechat-theme
 
 .reviewStars {
     color: #e0a100;
+}
+
+/* contact form */
+.article .wpcf7 {
+    margin: 2rem 0;
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(91, 45, 134, .13);
+}
+
+.article .wpcf7 label {
+    display: block;
+    color: var(--purple-dark);
+    font-weight: 700;
+}
+
+.article .wpcf7 :is(input:not([type="submit"], [type="checkbox"]), select, textarea) {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 16px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    background: var(--blush);
+    color: var(--text);
+    font-weight: 400;
+}
+
+.article .wpcf7 :is(input, select, textarea):focus {
+    border-color: var(--purple-light);
+    outline: 3px solid rgba(91, 45, 134, .18);
+}
+
+.article .wpcf7 .wpcf7-captchac {
+    display: block;
+    margin-top: 6px;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.article .wpcf7 textarea {
+    height: 180px;
+}
+
+.article .wpcf7 [type="submit"] {
+    padding: 12px 32px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--purple);
+    color: #fff;
+    font-weight: 700;
+}
+
+.article .wpcf7 [type="submit"]:hover {
+    background: var(--purple-dark);
+}
+
+.article .wpcf7 form .wpcf7-response-output {
+    margin: 1rem 0 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+/* chat pages for visitors without a login */
+.channelReset {
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+
+.pageHero:not(.hasPhoto) .channelReset {
+    --bs-btn-color: var(--purple);
+    --bs-btn-hover-color: var(--purple-dark);
+}
+
+.channelSteps {
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin: 50px 0 20px;
+}
+
+.channelSteps li {
+    counter-increment: step;
+    padding: 32px 28px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(91, 45, 134, .13);
+    text-align: center;
+}
+
+.channelSteps li::before {
+    content: counter(step);
+    display: block;
+    width: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+    box-shadow: 0 10px 24px rgba(91, 45, 134, .3);
+    color: #fff;
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 56px;
+}
+
+.channelSteps h2 {
+    color: var(--purple-dark);
+    font-size: 1.8rem;
+}
+
+/* the chat of the customer and the dashboard of the medium */
+.channelPage {
+    --bs-light-rgb: 255, 255, 255;
+    --channel-header: 80px;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse 45% 60% at 100% 0%, rgba(214, 178, 222, .75), transparent 70%),
+        radial-gradient(ellipse 40% 60% at 0% 100%, rgba(242, 200, 176, .6), transparent 70%),
+        linear-gradient(135deg, #f8e2da, #eed2d6 55%, var(--lilac)) fixed;
+}
+
+.channelHeader {
+    display: flex;
+    align-items: center;
+    height: var(--channel-header);
+    padding: 0 24px;
+}
+
+.channelPage :is(.myChannel, .chatChannel) {
+    padding: 0 24px 20px !important;
+}
+
+.channelPage :is(.myChannelMenu, .chatChannelMenu) {
+    position: absolute;
+    top: 0;
+    right: 24px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    height: var(--channel-header);
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+.channelPage :is(.myChannelMenu, .chatChannelMenu) .btn-group {
+    gap: 8px;
+}
+
+.channelPage :is(.myChannelMenu, .chatChannelMenu) .btn {
+    --bs-btn-color: var(--purple);
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: rgba(91, 45, 134, .25);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+    height: 46px;
+    border-radius: 30px !important;
+}
+
+.channelPage .btn .badge {
+    color: inherit;
+    font-size: .9rem;
+}
+
+/* the plugin listens to the button and the counter, an icon may never catch the click */
+.channelPage .channelMessagesContainer .btn > * {
+    pointer-events: none;
+}
+
+.channelPage .btn .channelStatus::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #6c757d;
+}
+
+.channelPage .btn .channelStatus::first-letter {
+    text-transform: uppercase;
+}
+
+.channelPage .btn .channelStatus[data-status="online"]::before {
+    background: #2fb24c;
+}
+
+.channelPage .btn .channelStatus:is([data-status="inConversation"], [data-status="pause"])::before {
+    background: #c93733;
+}
+
+.channelPage .dropdown-menu {
+    --bs-dropdown-border-width: 0;
+    --bs-dropdown-border-radius: 16px;
+    --bs-dropdown-link-color: var(--text-soft);
+    border: 0 !important;
+    box-shadow: 0 18px 45px rgba(63, 29, 96, .22);
+}
+
+.channelPage .dropdown-menu .dropdown-item {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.channelPage .dropdown-menu .dropdown-item:hover {
+    background: var(--lilac-soft);
+    color: var(--purple);
+}
+
+.channelPage .dropdown-menu .bi {
+    color: var(--purple);
+}
+
+.channelPage .emojiDropdownMenu {
+    width: min(340px, 90vw);
+    padding: 12px;
+    font-size: 1.5rem;
+}
+
+.channelPage .emojiDropdownMenu .toggleEmojiItem {
+    padding: 2px 5px;
+    border-radius: 8px;
+}
+
+.channelPage .emojiDropdownMenu .toggleEmojiItem:hover {
+    background: var(--lilac);
+}
+
+/* the conversation fills the window, the message box is always visible */
+.channelPage .channelMessagesContainer > .row > :first-child {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--channel-header) - 20px);
+    height: calc(100dvh - var(--channel-header) - 20px);
+    min-height: 380px;
+}
+
+.channelPage .channelMessages {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    padding: 20px;
+    border: 0 !important;
+    border-radius: 24px 24px 0 0;
+    background: rgba(255, 255, 255, .72);
+}
+
+.channelPage :is(.channelMessageContainer, .systemMessage) {
+    width: fit-content;
+    border: 0 !important;
+}
+
+.channelPage .channelMessageContainer {
+    max-width: min(78%, 640px);
+    margin: 0 0 14px !important;
+    padding: 10px 10px 12px !important;
+    border-radius: 4px 20px 20px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(91, 45, 134, .12);
+    overflow-wrap: anywhere;
+}
+
+.channelPage .channelMessageContainer.ownMessage {
+    margin-left: auto !important;
+    border-radius: 20px 4px 20px 20px;
+    background: linear-gradient(135deg, #7a48a8, var(--purple));
+    color: #fff;
+}
+
+.channelPage .messageThumbnail {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+}
+
+.channelPage .channelMessageContainer .nickname {
+    font-size: .88rem;
+    font-weight: 700;
+    opacity: .8;
+}
+
+.channelPage .channelMessageContainer .message {
+    margin-top: 6px;
+    font-size: 1.05rem;
+}
+
+.channelPage .systemMessage {
+    max-width: 90%;
+    margin: 0 auto 14px !important;
+    padding: 5px 18px;
+    border-radius: 20px;
+    background: var(--lilac);
+    color: var(--purple-dark);
+    font-size: .92rem;
+    text-align: center;
+}
+
+.channelPage .systemMessage .message {
+    margin: 0 !important;
+}
+
+.channelPage .systemMessage .btn {
+    --bs-btn-padding-y: 3px;
+    --bs-btn-font-size: .9rem;
+    border-radius: 30px;
+}
+
+.channelPage .channelMessagesContainer .btn-group {
+    justify-content: center;
+    gap: 6px;
+    margin: 0 !important;
+    padding: 8px;
+    border-radius: 0;
+    background: rgba(255, 255, 255, .92);
+}
+
+.channelPage .channelMessagesContainer .btn-group > .btn {
+    --bs-btn-color: var(--purple);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--purple-dark);
+    --bs-btn-hover-bg: var(--lilac);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--purple-dark);
+    --bs-btn-active-bg: var(--lilac);
+    --bs-btn-active-border-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 1 auto;
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    border-radius: 30px !important;
+    line-height: 1;
+}
+
+.channelPage .channelMessagesContainer .btn-group > .btn:has(> .bi-power) {
+    --bs-btn-color: #b02a37;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #b02a37;
+}
+
+/* the plugin forces this one to be a block */
+.channelPage .channelMessagesContainer .btn-group > .toggleVisitorStopChat {
+    line-height: 38px;
+}
+
+.channelPage .messageForm {
+    padding: 0 14px 14px;
+    border-radius: 0 0 24px 24px;
+    background: rgba(255, 255, 255, .92);
+}
+
+.channelPage .messageForm .input-group {
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0 !important;
+}
+
+.channelPage .messageForm .yourMessage {
+    height: 66px !important;
+    padding: 12px 18px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 20px !important;
+    background: #fff;
+}
+
+.channelPage .messageForm .sendMessage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 66px;
+    margin: 0;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: 0 10px 24px rgba(91, 45, 134, .3);
+}
+
+/* beside the conversation */
+.channelPage :is(.users, .isWriting, div.lastSessions) {
+    border: 0 !important;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .82);
+}
+
+.channelPage .users {
+    height: auto;
+    min-height: 0;
+    padding: 14px !important;
+}
+
+.channelPage .userList {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 4px;
+}
+
+.channelPage .users:has(> .userList:empty) {
+    display: none;
+}
+
+.channelPage .userList li {
+    margin: 0 !important;
+    padding: 12px !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(91, 45, 134, .12);
+}
+
+.channelPage .userList .thumbnail {
+    width: 46px;
+    height: 46px;
+}
+
+.channelPage .userList .nickname {
+    max-width: calc(100% - 70px);
+    color: var(--purple-dark);
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.channelPage .userList .bi {
+    color: var(--purple);
+}
+
+.channelPage .userList .meta {
+    font-weight: 700;
+}
+
+.channelPage .isWriting {
+    margin: 12px 0 !important;
+    color: var(--text-soft);
+    font-style: italic;
+}
+
+.channelPage .isWriting:empty {
+    visibility: hidden;
+}
+
+.channelPage div.lastSessions {
+    height: auto;
+    max-height: 220px;
+    margin: 0 !important;
+    padding: 14px !important;
+}
+
+.channelPage div.lastSessions:empty {
+    display: none;
+}
+
+.channelPage .lastSessions li:hover {
+    color: var(--purple);
+}
+
+.channelPage .streamContainer {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 0 !important;
+    border-radius: 24px;
+    background: #2b1342;
+}
+
+.channelPage .streamContainer video {
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.channelPage .mainStream video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 50vh;
+    margin: 0 auto 8px;
+}
+
+/* only the icons under the conversation */
+@media (max-width: 991.98px) {
+    .channelPage .channelMessagesContainer .btn-group .badge {
+        display: none;
+    }
+}
+
+.channelPage .channelMediaContainer .btn {
+    border-radius: 30px !important;
+}
+
+/* the first message of the plugin is one sentence, so the pop-up can be small */
+.ctbModal .modal-dialog:has(.touchDeviceSilenceIsGoldenSound) {
+    max-width: 480px;
+}
+
+@media (max-width: 767.98px) {
+    .channelPage {
+        --channel-header: 64px;
+    }
+
+    .channelHeader {
+        padding: 0 12px;
+    }
+
+    .channelHeader .siteLogo svg {
+        width: 46px;
+        height: 34px;
+    }
+
+    .channelHeader .siteLogo > span {
+        display: none;
+    }
+
+    .channelPage :is(.myChannel, .chatChannel) {
+        padding: 0 12px 12px !important;
+    }
+
+    .channelPage :is(.myChannelMenu, .chatChannelMenu) {
+        right: 12px;
+    }
+
+    /* the people and the time that is left above the conversation */
+    .channelPage .channelMessagesContainer > .row > :last-child {
+        display: contents;
+    }
+
+    .channelPage .channelMessagesContainer > .row > :last-child > * {
+        width: calc(100% - var(--bs-gutter-x));
+        margin-inline: calc(var(--bs-gutter-x) * .5) !important;
+    }
+
+    .channelPage .users {
+        order: -1;
+        margin: 0 0 10px !important;
+        padding: 8px !important;
+    }
+
+    .channelPage .userList {
+        display: flex;
+    }
+
+    .channelPage .userList li {
+        flex: 1 0 auto;
+        width: auto !important;
+        padding: 8px 10px !important;
+    }
+
+    .channelPage .userList .thumbnail {
+        width: 30px;
+        height: 30px;
+    }
+
+    .channelPage .userList .nickname {
+        max-width: 130px;
+        font-size: 1.1rem;
+    }
+
+    .channelPage .channelMessagesContainer > .row > :first-child {
+        height: calc(100vh - var(--channel-header) - 150px);
+        height: calc(100dvh - var(--channel-header) - 150px);
+    }
+
+    .channelPage .channelMessages {
+        padding: 14px;
+    }
+
+    .channelPage .channelMessageContainer {
+        max-width: 90%;
+    }
+
+    .channelPage :is(.myChannelMenu, .chatChannelMenu) .btn {
+        height: 42px;
+        padding: 0 10px;
+    }
+
+    .channelPage :is(.myChannelMenu, .chatChannelMenu) .btn::after,
+    .channelPage :is(.myChannelMenu, .chatChannelMenu) .btn > .bi-power {
+        display: none;
+    }
 }
 
 /* footer, at the bottom of the window on short pages */

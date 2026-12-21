@@ -20,6 +20,12 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('ctbThemeJs', get_template_directory_uri() . '/assets/js/theme.js', defined('CTB_VERSION') ? ['publicJs', 'socketReceiveEventJs'] : [], $version, true);
 }, 20);
 
+// the chat pages of the plugin in the design of the site, after the filters of the plugin itself
+add_filter('page_template', function ($template) {
+    $isChannel = defined('CTB_VERSION') && in_array(get_page_template_slug(), ['TemplateMyChannel.php', 'TemplateChatChannel.php'], true);
+    return $isChannel ? __DIR__ . '/templateChannel.php' : $template;
+}, 20);
+
 new Navigation();
 new Profiles();
 new Seo();

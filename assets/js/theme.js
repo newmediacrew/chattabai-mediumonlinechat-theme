@@ -15,6 +15,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // the chat: own messages on the right, no double names, and the colour of the status
+    const channel = document.querySelector('.myChannelContainer, .chatChannelContainer');
+    if (channel !== null) {
+        const channelStatuses = [ctbMethod.sessionStatusOnline, ctbMethod.sessionStatusInConversation, ctbMethod.sessionStatusPause, ctbMethod.sessionStatusOffline];
+        const updateChannel = () => {
+            channel.querySelectorAll('.channelMessages .message:not([data-ready])').forEach((message) => {
+                message.dataset.ready = 'true';
+                const container = message.closest('.channelMessageContainer');
+                const name = container === null ? 'System' : container.querySelector('.nickname').textContent;
+                const text = message.firstChild;
+                if (text !== null && text.nodeType === Node.TEXT_NODE && text.data.startsWith(name + ': ')) {
+                    text.data = text.data.slice(name.length + 2);
+                }
+                container?.classList.toggle('ownMessage', name === ctbMethod.username);
+            });
+            const label = channel.querySelector('.employeeMenuGroup .channelStatus');
+            if (label !== null) {
+                const current = channelStatuses.find((item) => item.statusVisual.toLowerCase() === label.textContent.trim().toLowerCase());
+                label.dataset.status = current === undefined ? 'offline' : current.status;
+            }
+        };
+        new MutationObserver(updateChannel).observe(channel, {childList: true, subtree: true});
+        updateChannel();
+    }
+
     // the live status, only with the plugin and its websockets
     if (window.myPeer === undefined || document.querySelector('[data-profile]') === null) {
         return;
