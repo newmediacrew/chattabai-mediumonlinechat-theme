@@ -3,7 +3,7 @@ Theme Name: MediumOnlineChat
 Theme URI: https://www.mediumonlinechat.nl
 Author: New Media Crew
 Description: WordPress theme for MediumOnlineChat.nl. Pairs with the Chattabai plugin.
-Version: 1.0.1
+Version: 1.1.0
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 8.0
@@ -12,3 +12,463 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ctb
 Update URI: https://github.com/newmediacrew/chattabai-mediumonlinechat-theme
 */
+
+/* fonts */
+@font-face {
+    font-family: 'Cormorant Garamond';
+    font-weight: 500 700;
+    font-display: swap;
+    src: url(assets/fonts/cormorant-garamond/latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    font-weight: 500 700;
+    font-display: swap;
+    src: url(assets/fonts/cormorant-garamond/latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+    font-family: 'Nunito';
+    font-weight: 400 700;
+    font-display: swap;
+    src: url(assets/fonts/nunito/latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4;
+}
+
+@font-face {
+    font-family: 'Nunito';
+    font-weight: 400 700;
+    font-display: swap;
+    src: url(assets/fonts/nunito/latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+    font-family: 'Allura';
+    font-display: swap;
+    src: url(assets/fonts/allura/latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4;
+}
+
+@font-face {
+    font-family: 'Allura';
+    font-display: swap;
+    src: url(assets/fonts/allura/latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+/* colours and base */
+:root {
+    --purple: #5b2d86;
+    --purple-dark: #3f1d60;
+    --purple-light: #8a5bb5;
+    --lilac: #e9dcef;
+    --lilac-soft: #f5eaf3;
+    --blush: #fbf3f1;
+    --text: #2e2236;
+    --text-soft: #4d4057;
+    --font-title: 'Cormorant Garamond', Georgia, serif;
+    --bs-body-font-family: 'Nunito', system-ui, sans-serif;
+    --bs-body-color: var(--text);
+    --bs-body-color-rgb: 46, 34, 54;
+    --bs-body-bg: var(--blush);
+    --bs-body-bg-rgb: 251, 243, 241;
+    --bs-link-color: var(--purple);
+    --bs-link-color-rgb: 91, 45, 134;
+    --bs-link-hover-color: var(--purple-dark);
+    --bs-link-hover-color-rgb: 63, 29, 96;
+    --bs-border-color: #e3d5e6;
+    --bs-dark-rgb: 91, 45, 134;
+}
+
+.siteTitle {
+    font-family: var(--font-title);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.pageTitle {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+}
+
+.scriptText {
+    font-family: 'Allura', cursive;
+    font-size: 1.9rem;
+}
+
+.entry-content :is(h2, h3, h4) {
+    font-family: var(--font-title);
+    font-weight: 600;
+}
+
+.entry-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* buttons, also the ones in the pop-ups */
+.btn-dark {
+    --bs-btn-bg: var(--purple);
+    --bs-btn-border-color: var(--purple);
+    --bs-btn-hover-bg: var(--purple-dark);
+    --bs-btn-hover-border-color: var(--purple-dark);
+    --bs-btn-active-bg: var(--purple-dark);
+    --bs-btn-active-border-color: var(--purple-dark);
+    --bs-btn-disabled-bg: var(--purple-light);
+    --bs-btn-disabled-border-color: var(--purple-light);
+    --bs-btn-focus-shadow-rgb: 91, 45, 134;
+    --bs-btn-font-weight: 700;
+}
+
+.btn-light {
+    --bs-btn-color: var(--purple);
+    --bs-btn-bg: #fff;
+    --bs-btn-hover-color: var(--purple-dark);
+    --bs-btn-hover-bg: var(--lilac);
+    --bs-btn-font-weight: 700;
+}
+
+.roundButton {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1.5px solid rgba(91, 45, 134, .35);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--purple);
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: background-color .2s, color .2s;
+}
+
+.roundButton:hover,
+.roundButton.show {
+    background: var(--purple);
+    color: #fff;
+}
+
+:is(.roundButton, .siteFooter button, .siteFooter a, .siteLogo, .siteNav a):focus-visible {
+    outline: 3px solid var(--purple-light);
+    outline-offset: 3px;
+}
+
+/* the plugin listens to the clicked element itself, so an icon may never catch the click */
+.accountMenu button > * {
+    pointer-events: none;
+}
+
+/* header */
+.siteHeader {
+    background: linear-gradient(90deg, #f8e2da, #f6e6ea 50%, var(--lilac));
+    box-shadow: 0 2px 16px rgba(63, 29, 96, .08);
+}
+
+.siteLogo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: var(--purple-dark);
+    text-decoration: none;
+}
+
+.siteLogo svg {
+    flex-shrink: 0;
+    width: 74px;
+    height: 50px;
+    color: var(--purple);
+}
+
+.siteLogo strong {
+    display: block;
+    font-size: 1.75rem;
+}
+
+.siteLogo small {
+    display: block;
+    color: var(--text-soft);
+    font-weight: 600;
+}
+
+.siteNav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+}
+
+.siteNav a {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 30px;
+    color: var(--text-soft);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.siteNav a:hover {
+    color: var(--purple);
+}
+
+.siteNav .current-menu-item a {
+    background: var(--purple);
+    color: #fff;
+}
+
+.siteHeader .offcanvas {
+    --bs-offcanvas-width: 300px;
+    --bs-offcanvas-bg: var(--blush);
+}
+
+.siteHeader .offcanvas-title {
+    font-size: 1.6rem;
+}
+
+/* account menu */
+.accountMenu .dropdown-menu {
+    --bs-dropdown-min-width: 240px;
+    --bs-dropdown-bg: #fff;
+    --bs-dropdown-padding-x: 10px;
+    --bs-dropdown-padding-y: 10px;
+    --bs-dropdown-border-width: 0;
+    --bs-dropdown-border-radius: 16px;
+    --bs-dropdown-divider-bg: var(--lilac);
+    margin-top: 12px !important;
+    box-shadow: 0 18px 45px rgba(63, 29, 96, .22);
+}
+
+.accountMenu .dropdown-item,
+.accountMenu .dropdown-item-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--text-soft);
+    font-weight: 600;
+}
+
+.accountMenu .dropdown-menu .dropdown-item:is(:hover, :focus, :active) {
+    background: var(--lilac-soft);
+    color: var(--purple);
+}
+
+.accountMenu .dropdown-menu .bi {
+    color: var(--purple);
+    font-size: 1.15rem;
+}
+
+.accountMenu .counter {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--purple);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.accountMenu .counter[data-amount-of-notifications="0"] {
+    display: none;
+}
+
+/* footer */
+.siteFooter {
+    margin-top: 40px;
+    color: #cdb8de;
+}
+
+.footerWave {
+    display: block;
+    width: 100%;
+    height: 60px;
+    margin-bottom: -1px;
+    color: var(--purple-dark);
+}
+
+.footerBody {
+    display: flow-root;
+    background: linear-gradient(180deg, var(--purple-dark), #2b1342);
+}
+
+.siteFooter .siteLogo,
+.siteFooter .siteLogo svg,
+.siteFooter .scriptText {
+    color: #f0d9f5;
+}
+
+.siteFooter .siteLogo small {
+    color: inherit;
+}
+
+.siteFooter .siteLogo strong {
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.footerTitle {
+    margin-bottom: 14px;
+    color: #fff;
+    font-size: 1.4rem;
+}
+
+.siteFooter li {
+    margin-bottom: 8px;
+}
+
+.siteFooter :is(li, .footerBottom) > :is(a, button) {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d9c8e6;
+    text-align: left;
+    text-decoration: none;
+}
+
+.siteFooter :is(li, .footerBottom) > :is(a, button):hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.payBadge {
+    padding: 4px 11px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.footerBottom {
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    font-size: .9rem;
+}
+
+.footerBottom li {
+    margin: 0;
+}
+
+/* pop-ups */
+.ctbModal .modal-content {
+    --bs-modal-bg: #fff;
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(63, 29, 96, .3);
+    overflow: hidden;
+}
+
+.ctbModal .modal-header {
+    padding: 18px 24px;
+    border: 0;
+    background: linear-gradient(90deg, #f8e2da, var(--lilac));
+}
+
+.ctbModal .modal-title {
+    color: var(--purple-dark);
+    font-family: var(--font-title);
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+.ctbModal .modal-body {
+    padding: 24px;
+}
+
+.ctbModal .modal-footer {
+    padding: 14px 24px 20px;
+    border: 0;
+}
+
+.ctbModal .modal-footer:empty {
+    display: none;
+}
+
+.ctbModal .btn {
+    padding-inline: 20px;
+    border-radius: 30px;
+}
+
+.ctbModal .input-group-text {
+    border-color: var(--bs-border-color);
+    background: var(--lilac-soft);
+    color: var(--text-soft);
+}
+
+.ctbModal :is(.form-control, .form-select) {
+    background-color: #fff;
+}
+
+:is(.form-control, .form-select, .form-check-input):focus {
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 .2rem rgba(91, 45, 134, .18);
+}
+
+.ctbModal .card {
+    border-color: var(--lilac);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* the plugin sets the card image inline */
+.ctbModal .tokensContainer {
+    background: linear-gradient(135deg, var(--purple-light), var(--purple-dark)) !important;
+}
+
+.ctbModal .gridjs-wrapper {
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.ctbModal th.gridjs-th {
+    background: var(--lilac-soft);
+    color: var(--purple-dark);
+}
+
+.ctbModal .gridjs-pagination .gridjs-pages button.gridjs-currentPage {
+    background: var(--purple);
+    color: #fff;
+}
+
+/* large screens */
+@media (min-width: 1200px) {
+    .siteNav {
+        flex-direction: row;
+    }
+}
+
+/* small screens */
+@media (max-width: 575.98px) {
+    .siteHeader .siteLogo svg {
+        width: 46px;
+        height: 34px;
+    }
+
+    .siteHeader .siteLogo {
+        gap: 8px;
+    }
+
+    .siteHeader .siteLogo strong {
+        font-size: 1.15rem;
+    }
+
+    .siteHeader .siteLogo small {
+        display: none;
+    }
+
+    .roundButton {
+        width: 40px;
+        height: 40px;
+    }
+}
