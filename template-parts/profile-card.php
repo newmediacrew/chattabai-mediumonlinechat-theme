@@ -23,8 +23,7 @@ $image = $profile->_ctbThumbnailLarge ?: $profile->_ctbThumbnailFull;
                 <h3 class="siteTitle text-truncate mb-0"><a href="<?php echo esc_url($profile->_ctbProfileLink); ?>"><?php echo esc_html($name); ?></a></h3>
                 <span class="profileLanguages flex-shrink-0"><?php echo wp_kses_post($profile->_ctbLanguages); ?></span>
             </div>
-            <small class="profileRef">Referentie <?php echo esc_html($profile->_ctbRef); ?></small>
-            <p class="my-3"><?php echo esc_html($profile->_ctbShortText); ?></p>
+            <small class="profileRef mb-3">Referentie <?php echo esc_html($profile->_ctbRef); ?></small>
             <div class="d-grid gap-2 mt-auto">
                 <?php if ($isWhatsApp) : ?>
                     <a class="btn btn-dark rounded-pill" href="<?php echo esc_url($profile->_ctbProfileLink . '/?toggleSendWhatsAppMessengerMessageModal=true'); ?>"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp <small><?php echo esc_html(Profiles::price($profile->_ctbWhatsAppMessengerTokensPerMessage)); ?> per bericht</small></a>
