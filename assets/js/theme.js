@@ -1,0 +1,69 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // the header is see-through at the top of the homepage
+    const header = document.querySelector('.home .siteHeader');
+    if (header !== null) {
+        const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 10);
+        window.addEventListener('scroll', updateHeader, {passive: true});
+        updateHeader();
+    }
+
+    // open a pop-up of the plugin when the link asks for it
+    const parameters = new URLSearchParams(window.location.search);
+    ['toggleMessengerSendModal', 'toggleReviewSendModal', 'toggleSendWhatsAppMessengerMessageModal'].forEach((name) => {
+        if (parameters.get(name) === 'true') {
+            document.querySelector('.' + name)?.click();
+        }
+    });
+
+    // the live status, only with the plugin and its websockets
+    if (window.myPeer === undefined || document.querySelector('[data-profile]') === null) {
+        return;
+    }
+    const statuses = ['online', 'inConversation', 'pause', 'offline'];
+
+    const updateProfile = (data) => {
+        const profile = document.querySelector('[data-profile="' + data.userId + '"]');
+        if (profile === null) {
+            return;
+        }
+        // online without an open chat and without a phone means nobody can reach the medium
+        const reachable = data.status !== 'online' || data.endPointEnabled !== false || data.resourceIdOwner !== false;
+        const status = reachable ? data.status : 'offline';
+        const visual = reachable ? data.statusVisual : ctbMethod.sessionStatusOffline.statusVisual;
+        const label = profile.querySelector('.profileStatus');
+        label.dataset.status = status;
+        label.textContent = visual.charAt(0).toUpperCase() + visual.slice(1);
+        profile.style.order = statuses.indexOf(status);
+
+        const chatButton = profile.querySelector('.toggleStartChat');
+        if (chatButton !== null) {
+            chatButton.dataset.chatLink = ctbMethod.chatChannelPageLink + '?guid=' + data.guid;
+            chatButton.disabled = status !== 'online' || data.resourceIdOwner === false;
+        }
+
+        const callLink = profile.querySelector('.callLink');
+        if (callLink !== null) {
+            const canCall = status === 'online';
+            callLink.classList.toggle('disabled', !canCall);
+            callLink.toggleAttribute('href', canCall);
+            if (canCall) {
+                callLink.href = callLink.dataset.href;
+                callLink.removeAttribute('aria-disabled');
+            } else {
+                callLink.setAttribute('aria-disabled', 'true');
+            }
+        }
+    };
+
+    myPeer.on('open', () => {
+        socket.addEventListener('message', (event) => {
+            const payload = JSON.parse(event.data);
+            if (payload.event === 'getChannels') {
+                Object.values(payload.data).forEach(updateProfile);
+            }
+            if (payload.event === 'updateChannelStatus') {
+                updateProfile(payload.data);
+            }
+        });
+    });
+});

@@ -3,7 +3,7 @@ Theme Name: MediumOnlineChat
 Theme URI: https://www.mediumonlinechat.nl
 Author: New Media Crew
 Description: WordPress theme for MediumOnlineChat.nl. Pairs with the Chattabai plugin.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 8.0
@@ -131,6 +131,20 @@ Update URI: https://github.com/newmediacrew/chattabai-mediumonlinechat-theme
     --bs-btn-font-weight: 700;
 }
 
+.btn-outline-dark {
+    --bs-btn-color: var(--purple);
+    --bs-btn-border-color: var(--purple-light);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--purple);
+    --bs-btn-hover-border-color: var(--purple);
+    --bs-btn-active-bg: var(--purple-dark);
+    --bs-btn-active-border-color: var(--purple-dark);
+    --bs-btn-disabled-color: var(--purple-light);
+    --bs-btn-disabled-border-color: var(--purple-light);
+    --bs-btn-focus-shadow-rgb: 91, 45, 134;
+    --bs-btn-font-weight: 700;
+}
+
 .roundButton {
     position: relative;
     display: grid;
@@ -159,7 +173,7 @@ Update URI: https://github.com/newmediacrew/chattabai-mediumonlinechat-theme
 }
 
 /* the plugin listens to the clicked element itself, so an icon may never catch the click */
-.accountMenu button > * {
+:is(.accountMenu button, .toggleStartChat) > * {
     pointer-events: none;
 }
 
@@ -167,6 +181,19 @@ Update URI: https://github.com/newmediacrew/chattabai-mediumonlinechat-theme
 .siteHeader {
     background: linear-gradient(90deg, #f8e2da, #f6e6ea 50%, var(--lilac));
     box-shadow: 0 2px 16px rgba(63, 29, 96, .08);
+}
+
+.home .siteHeader {
+    transition: background-color .25s, box-shadow .25s;
+}
+
+.home .siteHeader:not(.scrolled) {
+    background: none;
+    box-shadow: none;
+}
+
+.siteHeader .siteLogo small {
+    text-align: center;
 }
 
 .siteLogo {
@@ -283,7 +310,214 @@ Update URI: https://github.com/newmediacrew/chattabai-mediumonlinechat-theme
     display: none;
 }
 
-/* footer */
+/* homepage */
+.hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: -100px;
+    padding: 165px 0 60px;
+    background:
+        radial-gradient(ellipse 30% 55% at 52% 45%, rgba(242, 200, 176, .75), transparent 72%),
+        radial-gradient(ellipse 38% 70% at 100% 15%, rgba(214, 178, 222, .75), transparent 70%),
+        radial-gradient(ellipse 30% 60% at 0% 35%, rgba(246, 218, 208, .95), transparent 70%),
+        linear-gradient(180deg, #f8e2da 0%, #f3d6cf 40%, #eed2d6 70%, var(--blush) 100%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(180deg, transparent, var(--blush));
+    pointer-events: none;
+}
+
+.heroInner {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr .9fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.heroText h1 {
+    margin-bottom: 16px;
+    font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+}
+
+.heroText p {
+    max-width: 420px;
+    margin-bottom: 28px;
+    color: var(--text-soft);
+    font-size: 1.2rem;
+}
+
+.heroText .btn {
+    --bs-btn-padding-x: 26px;
+    --bs-btn-padding-y: 13px;
+    --bs-btn-font-size: 1rem;
+}
+
+.heroText .btn-dark {
+    box-shadow: 0 10px 24px rgba(91, 45, 134, .25);
+}
+
+.heroText .btn-outline-dark:not(:hover) {
+    background: rgba(255, 255, 255, .5);
+    color: var(--text);
+}
+
+.heroImage {
+    position: relative;
+    z-index: -1;
+    height: 320px;
+}
+
+.heroImage img {
+    position: absolute;
+    top: 50%;
+    left: 38%;
+    width: 170%;
+    transform: translate(-50%, -50%);
+}
+
+.heroScript {
+    color: var(--purple-dark);
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1;
+    text-align: center;
+    transform: rotate(-10deg);
+}
+
+.heroScript svg {
+    display: block;
+    width: 70%;
+    height: 30px;
+    margin: 8px auto 0;
+}
+
+.usps li {
+    color: var(--text-soft);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.usps .bi {
+    display: block;
+    color: var(--purple);
+    font-size: 2.2rem;
+}
+
+/* mediums */
+.profileList {
+    scroll-margin-top: 90px;
+    padding-top: 20px;
+}
+
+.profileList h2 {
+    font-size: clamp(2rem, 3.4vw, 2.8rem);
+}
+
+.profileItem {
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(91, 45, 134, .13);
+}
+
+.profileItem h3 {
+    font-size: 1.6rem;
+}
+
+.profileItem h3 a {
+    color: var(--purple-dark);
+    text-decoration: none;
+}
+
+.profileItem .btn small {
+    font-weight: 600;
+    opacity: .85;
+}
+
+.profilePhoto {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #f8e2da, var(--lilac));
+    color: var(--purple-light);
+}
+
+.profilePhoto img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.profilePhoto svg {
+    width: 50%;
+    height: 50%;
+}
+
+.profileStatus {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #fff;
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.profileStatus::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #6c757d;
+}
+
+.profileStatus[data-status="online"]::before {
+    background: #2fb24c;
+}
+
+.profileStatus:is([data-status="inConversation"], [data-status="pause"])::before {
+    background: #c93733;
+}
+
+.profileRef {
+    color: var(--text-soft);
+}
+
+.profileLanguages img {
+    width: 22px;
+    height: auto;
+}
+
+.reviewStars {
+    color: #e0a100;
+}
+
+/* footer, at the bottom of the window on short pages */
+body:has(> .siteFooter) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body:has(> .siteFooter) > main {
+    flex: 1 0 auto;
+}
+
 .siteFooter {
     margin-top: 40px;
     color: #cdb8de;
@@ -445,6 +679,36 @@ Update URI: https://github.com/newmediacrew/chattabai-mediumonlinechat-theme
 @media (min-width: 1200px) {
     .siteNav {
         flex-direction: row;
+    }
+}
+
+/* tablets */
+@media (max-width: 1199.98px) {
+    .heroInner {
+        grid-template-columns: 1.2fr 1fr;
+    }
+
+    .heroScript {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero {
+        padding: 120px 0 10px;
+    }
+
+    .heroInner {
+        grid-template-columns: 1fr;
+    }
+
+    .heroImage {
+        height: 220px;
+    }
+
+    .heroImage img {
+        left: 50%;
+        width: 125%;
     }
 }
 
