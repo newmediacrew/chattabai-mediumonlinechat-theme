@@ -33,7 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const label = profile.querySelector('.profileStatus');
         label.dataset.status = status;
         label.textContent = visual.charAt(0).toUpperCase() + visual.slice(1);
-        profile.style.order = statuses.indexOf(status);
+        // only the list is sorted, on the profile page the photo stays in place
+        if (profile.closest('.profileList') !== null) {
+            profile.style.order = statuses.indexOf(status);
+        }
 
         const chatButton = profile.querySelector('.toggleStartChat');
         if (chatButton !== null) {
